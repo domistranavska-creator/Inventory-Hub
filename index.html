@@ -1,140 +1,247 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Inventory Hub</title>
-<meta name="theme-color" content="#10251c">
-<link rel="icon" href="favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="favicon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
-</head>
-<body>
-  <div class="page-noise" aria-hidden="true"></div>
-  <div class="app-shell">
-    <header class="hero">
-      <div class="hero-copy-wrap">
-        <h1>Inventory Hub</h1>
-      </div>
+<meta name="hub-build" content="2026121801"><meta name="theme-color" content="#10251c">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;font:15px/1.45 "Segoe UI",sans-serif;color:#142f3e}
+main,header>div{width:min(1380px,94%);margin:auto}header{background:#102e3b;color:white}header>div,.line,.search{display:flex;align-items:center;gap:12px}
+header>div{height:66px;font-size:18px}header b{letter-spacing:-.3px}.demo{margin-left:auto;font-size:13px;color:#c4e6df}svg{flex:none}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;border:none;background:none;border-radius:9px;padding:9px 16px;font-weight:600;font-size:14px}
+button[aria-pressed=true],select{background:white;color:#00665d;box-shadow:0 1px 5px #20425316}button:hover{background:#fff9}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e4ad43}
+.line{justify-content:space-between;margin:26px 0 18px;flex-wrap:wrap}h1{font-size:clamp(28px,4vw,36px);letter-spacing:-1.3px;margin:0}p{margin:4px 0;color:#506572;font-size:14px}
+.search{background:white;padding:10px 16px;border:1px solid #c1d4d7;border-radius:13px;box-shadow:0 4px 10px #173a4106}.search:focus-within{border-color:#00867a}input{width:100%;padding:5px;border:none;min-width:0;font-size:17px}input:focus-visible{outline:none}select{max-width:100%;background:#e8f4f1;box-shadow:none}
+#summary{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 2px;color:#4a6470;font-size:13px}#total{font-weight:700;color:#0a665d;white-space:nowrap}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;text-align:left;background:white;border-radius:12px;border:1px solid #d6e1e3}th,td{padding:14px 15px;overflow-wrap:anywhere}
+th{position:sticky;top:0;background:#e1ebee;color:#395764;font-size:12px;letter-spacing:.05em;text-transform:uppercase;z-index:1}th:first-child{border-radius:11px 0 0 0}th:last-child{border-radius:0 11px 0 0}
+td{border-top:1px solid #e4ecee}tr:hover td{background:#f6fbfb}td:first-child{font-weight:650}td:nth-child(2){font-variant-numeric:tabular-nums;color:#355162}
+td:nth-child(3){font-weight:650}td:nth-child(4) span{display:inline-block;background:#def2e9;color:#065844;border-radius:7px;padding:4px 9px;font-weight:700}
+td:last-child{color:#4d626e;font-size:14px;white-space:pre-line}.muted{color:#80939c!important;font-weight:400!important}
+#more{display:block;margin:20px auto;background:#00695e;color:white}footer{margin:22px 0 32px;color:#576e77;font-size:13px}[hidden]{display:none!important}
+@media(max-width:760px){header>div{font-size:16px;height:56px}.demo{font-size:11px;text-align:right}.search{flex-wrap:wrap;gap:6px;padding:10px}input{width:calc(100% - 34px);font-size:16px}select{width:100%}
+#summary{align-items:flex-start;display:grid;gap:6px}.line{margin:14px 0}table,tbody,tr,td{display:block}table{border:none;background:none}thead{display:none}tr{background:white;border:1px solid #d6e1e3;border-radius:12px;margin:10px 0;padding:12px}td{padding:4px;border:none;display:grid;grid-template-columns:34% 1fr;align-items:baseline}td:before{content:attr(data-label);font-size:12px;color:#647987;font-weight:500}td:first-child{display:block;font-size:17px;padding-bottom:9px}td:first-child:before{display:none}td:nth-child(4) span{justify-self:start}}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,select{min-height:44px}
+@media(max-width:760px){
+header>div{height:48px}.line{gap:7px;margin:10px 0}.line>div{display:none}
 
-      <div class="status-panel">
-        <div class="status-top">
-          <div class="status-line">
-            <span class="status-dot" id="syncDot"></span>
-            <span id="syncLabel">Starting up...</span>
-          </div>
-          <p class="status-meta" id="syncMeta">Preparing inventory data.</p>
-        </div>
+.search{position:sticky;z-index:5;top:0;padding:6px 12px;box-shadow:0 3px 12px #16343f12}
+input{height:42px;font-size:16px}select{font-size:16px;min-width:0}#summary{margin:10px 4px;gap:0}#hint{display:none}
+body tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,41%);align-items:center;gap:3px 8px;padding:14px}
+body td{display:block;min-width:0;padding:0}
+body td:first-child{grid-column:1/-1;font-size:16px;line-height:1.3}
+body td:nth-child(2){font-weight:600;letter-spacing:.015em}
+body td:nth-child(3){font-size:14px}
+body td:nth-child(3):before{content:"KROS ";margin-right:4px}
+body td:nth-child(4){grid-column:2;grid-row:2/4;text-align:right;font-size:18px}
+body td:nth-child(4) span{text-align:left;max-width:100%}
+body td:nth-child(4).muted span{background:none;font-size:14px;color:#60737d}
+body td:last-child{grid-column:1/-1;margin-top:5px;border-top:1px solid #e6eded;padding-top:7px}
+body td:last-child.muted,body td:not(:nth-child(3)):before{display:none}
+}
+dialog{border:none;border-radius:20px;padding:0;width:min(470px,96%);color:inherit;max-height:92dvh;box-shadow:0 20px 70px #11293540}
+dialog::backdrop{background:#071d2bad}form{padding:20px}form label{display:block;font-weight:650;font-size:14px;margin:12px 0}
+form input,textarea{padding:11px 12px;color:inherit;font:400 16px/1.35 system-ui;width:100%;margin-top:5px;border:1px solid #b8cbd0;border-radius:10px;background:#fafcfc;resize:vertical}
+form input:focus,textarea:focus{border-color:#007c69;outline:2px solid #0da38230}
+form h2{margin:4px 0;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.actions{display:flex;gap:12px;padding:10px 0 2px;background:white;position:sticky;bottom:0}
+.actions button{flex:1;background:#edf2f2}.actions #save{background:#006b5d;color:white;flex:1.6}
+#status{color:#c6ece3;font-size:12px;margin-left:auto;text-align:right}
+#status.warn{color:#ffcf80}#err{color:#ac3227;font-size:14px}
+#tip{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:11px 22px;background:#153e37;color:white;border-radius:25px;z-index:10;min-width:190px;text-align:center;pointer-events:none}
+.sub{display:block;color:#56717b;font-weight:400;font-size:13px;margin-top:3px}
+body tbody tr{cursor:pointer}
+.place{color:#075746;background:#d9f3e8;border:1px solid #bde6d7;display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:7px 10px;line-height:1.15;font-size:16px;text-align:left;overflow-wrap:anywhere}
+.place:hover{background:#b4edda}.place svg{width:14px;height:14px;opacity:.72}
+.place.empty{background:white;border:1px dashed #85afa5;font-size:14px}
+#summary{display:flex;flex-wrap:wrap;gap:4px}#summary button{min-height:36px;font-size:13px;color:#00695e;padding:5px 8px}#hint{margin-left:auto}
+#changes{background:#e5efee}#changes[aria-pressed=true]{color:white;background:#026657}
+@media(max-width:760px){.place{font-size:17px}body td:nth-child(4){align-self:center}
+dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0}form{padding:17px 17px max(16px,env(safe-area-inset-bottom))}#summary{margin:4px 0}#summary button{min-height:44px}
+.line{margin:6px 0}header>div{height:48px}}
+</style></head>
+<body><header><div><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#75dfbf" stroke-width="2.2" stroke-linejoin="round"><path d="M3 27V9l13-6 13 6v18H3Zm6 0V12h14v15M9 17h14M9 22h14"/></svg><b>Inventory Hub</b><span id="status" role="status">Connecting…</span></div></header>
+<main><div class="line"><div><h1 id="title">Locations</h1><p id="subtitle"></p></div></div>
+<div class="search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#00695e" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" aria-label="Search inventory" placeholder="Code, name, shelf or note" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div id="summary"><span id="total" role="status"></span><span id="hint"></span><button id="changes" aria-pressed="false">Recent edits</button></div>
+<table><thead><tr id="labels"></tr></thead><tbody id="results"></tbody></table>
+<button id="more">Show more</button>
+<footer><p>English labels are suggestions. The original KROS name is shown first.</p></footer></main>
+<dialog id="editor" aria-labelledby="product"><form id="form">
+<p id="sku"></p><h2 id="product"></h2>
+<label>Location<input maxlength="160" id="place" type="text" autocomplete="off" placeholder="e.g. 41 B" enterkeyhint="done"></label>
+<label>Note<textarea maxlength="1000" id="note" rows="2" placeholder="Add a note or an alternative code"></textarea></label>
+<label>English name<input maxlength="250" id="english" type="text" lang="en" placeholder="Optional English name" enterkeyhint="done"></label>
+<p id="local"></p><p id="err" role="alert"></p>
+<div class="actions"><button id="cancel" type="button">Cancel</button><button id="save">Save</button></div></form></dialog>
+<div id="tip" role="status" hidden></div>
+<script>
+const endpoint = "https://script.google.com/macros/s/AKfycbyXte3FVOOSgv5NEHiEpQVNzwjHFObwzSQBnWZXpjyisjbagI9YnNgElMD284MvVYFc/exec";
 
-        <div class="status-actions">
-          <button class="ghost-btn" id="refreshBtn" type="button">Refresh now</button>
-          <button class="ghost-btn" id="exportBtn" type="button">Export CSV</button>
-        </div>
-      </div>
-    </header>
+const items=[];
+const $=id=>document.getElementById(id), q=$('q'), fmt=n=>n.toLocaleString('en-GB',{maximumFractionDigits:9});
+const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const idx=new Map(), codes=new Map(items.map(r=>[r[0],r])),shelves=new Map(),changed=new Map();
+const shelf=s=>s.replace(/\b(\d{1,2})\s*([a-e])\b/g,'$1$2');
+const fields=['place','note','english'],values=r=>[r[3],r[4],r[6]];
+function index(r){idx.set(r,norm([r[0],r[1],...values(r)].join(' ')));shelves.set(r,shelf(norm(r[3])))}
+items.forEach(index);
+let limit=80,recent=false,editing=null,base=[],busy=false,toastTimer,revision=0,pulling=false;
+const shared=true;
+const status=(s,w=false)=>{$('status').textContent=s;$('status').classList.toggle('warn',w)};
+function tip(s){clearTimeout(toastTimer);$('tip').textContent=s;$('tip').hidden=false;toastTimer=setTimeout(()=>$('tip').hidden=true,2400)}
+function render(){
+ const term=norm(q.value), words=term.split(/\s+/);
+ const source=recent?[...changed.keys()].sort((a,b)=>changed.get(b)-changed.get(a)).map(k=>codes.get(k)):items;
+ const exact=/^[0-9]+$/.test(term)&&codes.has(term);
+ const byShelf=/^\d{1,2}\s*[a-e]$/.test(term)?new RegExp('\\b'+shelf(term)+'\\b'):null;
+ const found=exact?source.filter(r=>r[0]===term):term?source.filter(r=>{const s=idx.get(r)??norm(r.join(' ')); return (byShelf?byShelf.test(shelves.get(r))||norm(r[0])===term:words.every(w=>s.includes(w)))}).sort((a,b)=>Number(norm(b[0])===term)-Number(norm(a[0])===term)):source;
+ $('total').textContent=found.length?fmt(Math.min(limit,found.length))+' of '+fmt(found.length):recent&&!changed.size?'No edits yet':'No results';
+ $('hint').textContent='Tap an item to edit';
+ $('changes').textContent=recent?'All items':'Recent edits';$('changes').setAttribute('aria-pressed',String(recent));
+ const fragment=document.createDocumentFragment();
+ for(const r of found.slice(0,limit)){
+   const tr=document.createElement('tr'), data=[r[1],r[0],fmt(r[2])+(r[5]?' '+(r[2]===1&&r[5]==='pcs'?'pc':r[5]):''),r[3],r[4]];
+   tr.dataset.code=r[0];tr.onclick=e=>openEdit(r,e.target.closest('td')?.cellIndex);
+   data.forEach((v,i)=>{
+     const td=tr.insertCell();td.dataset.label=labels[i];
+     if(i===3){
+       const btn=document.createElement('button');btn.className='place'+(v?'':' empty');btn.setAttribute('aria-label','Edit '+r[0]+' · '+(v||'Add location'));
+       btn.innerHTML='<svg aria-hidden="true" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8"><path d="M3 13 14 2l4 4L7 17l-5 1zM11 5l4 4"/></svg>';btn.prepend(document.createTextNode(v||'Add'));td.append(btn);
+     }else{
+       const span=document.createElement('span');span.textContent=v||'—';if(!v)td.className='muted';td.append(span);
+       if(i===0&&r[6]){const en=document.createElement('small');en.className='sub';en.textContent=r[6];td.append(en)}
+     }
+   });fragment.append(tr)
+ }
+ $('results').replaceChildren(fragment);$('more').hidden=found.length<=limit
+}
+$('subtitle').textContent='One catalogue · '+fmt(items.length)+' items';
+const labels=['Product','Code','KROS stock','Location','Note'];
+labels.forEach((t,i)=>{const th=document.createElement('th');th.textContent=t;th.style.width=[32,16,13,16,23][i]+'%';$('labels').append(th)});
+function openEdit(r,cell){
+ editing=r;base=values(r);$('sku').textContent=r[0]+' · KROS '+r[2]+' '+r[5];$('product').textContent=r[1];
+ fields.forEach((f,i)=>$(f).value=base[i]);$('err').textContent='';
+ $('local').textContent='Everyone with the link can see and edit these fields.';
+ const input=$(cell===4?'note':cell===0&&r[6]?'english':'place');
+ $('editor').showModal();input.focus();if(input.id==='place')input.select()
+}
+function apply(code,v,stamp){
+ const r=codes.get(code);if(!r||!Array.isArray(v)||v.length!==3||!v.every(x=>typeof x==='string')||stamp<(changed.get(code)||0))return;
+ [r[3],r[4],r[6]]=v;index(r);changed.set(code,stamp);
+ if(editing===r&&!busy){
+   $('local').textContent='Updated by someone else. Saving applies only your changed fields.';
+   fields.forEach((f,i)=>{
+     const input=$(f);
+     if(input.value===base[i] && input!==document.activeElement){
+       input.value=v[i];base[i]=v[i]
+     }
+   })
+ }
+}
+let ready=false,catalogAt=null,lastCheck=0;
+function refreshStatus(data){
+ const ts=Number(data.checked||data.catalogAt), late=ts>0&&Date.now()-ts>5400000;
+ const time=ts?new Date(ts).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'time unknown';
+ status(data.stale||late?'KROS delayed · '+time:'Shared · KROS '+time,!!data.stale||late)
+}
+async function api(action,body){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000);
+ try{
+   const res=await fetch(endpoint+'?action='+action,{method:body?'POST':'GET',headers:body?{'Content-Type':'text/plain;charset=utf-8'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store',signal:ctrl.signal,credentials:'omit'});
+   if(!res.ok)throw Error('Connection failed');
+   const data=await res.json();
+   if(data.error)throw Error('Unavailable');
+   return data
+ }finally{clearTimeout(timer)}
+}
+async function reloadData(){
+ const data=await api('hub');
+ if(!data.items?.length||!Number.isInteger(data.revision)||!data.items.every(r=>typeof r[0]==='string'&&typeof r[1]==='string'&&Number.isFinite(r[2])&&r.slice(3,7).every(x=>typeof x==='string')))throw Error('Invalid catalogue');
+ if(editing||busy)return;
+ items.length=0;idx.clear();shelves.clear();changed.clear();codes.clear();
+ for(const r of data.items){items.push(r);codes.set(r[0],r);index(r);if(r[7])changed.set(r[0],r[7])}
+ ready=true;revision=data.revision;catalogAt=data.catalogAt;
+ $('subtitle').textContent=fmt(items.length)+' items';render();refreshStatus(data)
+}
+async function pull(){
+ if(pulling||document.hidden||busy)return;
+ pulling=true;
+ try{
+   if(!ready){await reloadData();return}
+   const data=await api('changes&since='+revision);
+   if(data.reset||data.catalogAt!==catalogAt&&!editing&&!busy){if(!editing&&!busy)await reloadData();return}
+   for(const c of data.changes)apply(c.code,c.v,c.stamp);
+   revision=data.revision;if(data.changes.length)render();refreshStatus(data)
+ }catch{
+   status('Connection lost · Retrying',true);
+   if(!ready)$('subtitle').textContent='Unable to load the catalogue. Retrying…'
+ }finally{pulling=false;lastCheck=Date.now()}
+}
 
-    <main class="main-grid">
-      <section class="panel panel-search">
-        <div class="panel-head">
-          <div>
-            <h2>All stock items</h2>
-          </div>
-          <div class="totals">
-            <span class="pill" id="itemCount">0 items</span>
-            <span class="pill" id="missingLocationCount">0 without location</span>
-            <span class="pill" id="vanQtyCount">0 pcs in van</span>
-          </div>
-        </div>
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(busy||!editing)return;
+ const code=editing[0],patch=fields.map((f,i)=>({i,to:$(f).value})).filter(p=>base[p.i]!==p.to);
+ if(!patch.length){$('editor').close();return}
+ busy=true;$('err').textContent='';$('save').textContent='Saving…';
+ for(const el of $('form').elements)el.disabled=true;
+ try{
+   const data=await api('edit',{code,patch});
+   if(!Array.isArray(data.v)||data.code!==code||!Number.isInteger(data.stamp))throw Error('Not saved');
+   apply(code,data.v,data.stamp);$('editor').close();render();tip('Saved for the team');
+ }catch{$('err').textContent='Could not save. Your draft is still here. Please retry.'}
+ finally{busy=false;$('save').textContent='Save';for(const el of $('form').elements)el.disabled=false}
+};
+$('editor').oncancel=e=>{if(busy)e.preventDefault()};$('editor').onclose=()=>{editing=null};
+$('cancel').onclick=()=>$('editor').close();
+$('changes').onclick=()=>{recent=!recent;q.value='';limit=80;render()};
+$('more').onclick=()=>{limit+=100;render()};q.oninput=()=>{limit=80;render();if(window.scrollY>0)window.scrollTo(0,0)};
+// For both Hub entrypoints. Use an increasing build number; deploy version.json last.
+// The app supplies canLeave() for modal, saving, pending and unsynced edits.
+function watchHubVersion({build, canLeave, saveView, env=window}) {
+  const doc=env.document;
+  const here=new URL(env.location.href);
+  const base=new URL('./',here);
+  let busy=false, next=0, stopped=false, navigating=false;
+  const visible=()=>doc.visibilityState==='visible' && env.navigator.onLine!==false;
+  function apply(){
+    if(stopped||navigating||!visible()||next<=build||!canLeave()||
+       doc.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return;
+    if(here.searchParams.get('hub_build')===String(next))return;
+    saveView();
+    here.searchParams.set('hub_build',String(next));
+    navigating=true;
+    env.location.replace(here.href);
+  }
+  async function check(){
+    if(stopped||busy||navigating||!visible())return;
+    busy=true;
+    const abort=new AbortController();
+    const timer=env.setTimeout(()=>abort.abort(),8000);
+    try {
+      const read=url=>env.fetch(url,{cache:'no-store',mode:'same-origin',redirect:'error',signal:abort.signal});
+      const version=await read(new URL('version.json',base));
+      if(!version.ok)return;
+      const {build: candidate}=await version.json();
+      if(!Number.isSafeInteger(candidate)||candidate<=build)return;
+      const target=new URL(here.href);
+      target.searchParams.set('hub_build',String(candidate));
+      const page=await read(target);
+      if(!page.ok||!(await page.text()).includes('<meta name="hub-build" content="'+candidate+'">'))return;
+      next=candidate;
+      apply();
+    } catch { /* Leave the current app open on network errors. */ }
+    finally {env.clearTimeout(timer);busy=false}
+  }
+  const events=[[doc,'visibilitychange',check],[env,'pageshow',check],[env,'online',check],[doc,'focusout',apply]];
+  events.forEach(([e,k,f])=>e.addEventListener(k,f));
+  const timer=env.setInterval(check,300000);
+  return {check,afterSave:apply,stop(){stopped=true;env.clearInterval(timer);events.forEach(([e,k,f])=>e.removeEventListener(k,f))}};
+}
 
-        <div class="quick-actions">
-          <button class="ghost-btn quick-add-btn" id="addCustomBtn" type="button">Add custom item</button>
-        </div>
-
-        <label class="search-wrap search-wrap-primary" for="searchInput">
-          <div class="search-head">
-            <span class="search-label">Search</span>
-            <div class="search-head-actions">
-              <button id="searchAddCustomBtn" class="search-add-custom-btn" type="button">Add custom item</button>
-              <button id="searchCloseBtn" class="search-close-btn" type="button">Close</button>
-            </div>
-          </div>
-          <input
-            id="searchInput"
-            class="search-input"
-            type="search"
-            autocomplete="off"
-            placeholder="Search by code or name"
-          >
-        </label>
-
-        <div class="filter-row">
-          <label class="check-row check-row-forestry" for="ltOnlyToggle">
-            <input id="ltOnlyToggle" type="checkbox">
-            <span>Forestry in stock</span>
-          </label>
-          <label class="check-row check-row-mlw" for="prOnlyToggle">
-            <input id="prOnlyToggle" type="checkbox">
-            <span>MLW Tools in stock</span>
-          </label>
-          <label class="check-row check-row-van" for="vanOnlyToggle">
-            <input id="vanOnlyToggle" type="checkbox">
-            <span>In Peter's van only</span>
-          </label>
-        </div>
-
-        <div class="list-meta" id="searchMeta">Inventory loading...</div>
-        <div id="results" class="list" aria-live="polite"></div>
-      </section>
-    </main>
-  </div>
-
-  <button id="scrollTopBtn" class="scroll-top-btn hidden" type="button" aria-label="Back to menu">
-    ↑
-  </button>
-
-  <div id="modalBack" class="modal-backdrop hidden" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-label="Edit item">
-      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close dialog">x</button>
-      <p id="modalSkuText" class="modal-sku"></p>
-
-      <div id="customFields" class="custom-fields hidden">
-        <label class="field" for="customSkuInput">
-          <span>Article number</span>
-          <input id="customSkuInput" class="modal-input" type="text" maxlength="80" placeholder="Example: X-123">
-        </label>
-
-        <label class="field" for="customNameInput">
-          <span>Item name</span>
-          <input id="customNameInput" class="modal-input" type="text" maxlength="120" placeholder="Example: Spare chain">
-        </label>
-      </div>
-
-      <label class="field" for="locationInput">
-        <span>Location</span>
-        <input id="locationInput" class="modal-input" type="text" maxlength="80" placeholder="Example: A-03">
-      </label>
-
-      <div class="field">
-        <span>Peter's van quantity</span>
-        <div class="qty-row">
-          <button class="qty-btn" id="decQtyBtn" type="button">-</button>
-          <input id="qtyInput" class="qty-input" type="number" inputmode="numeric" min="0" value="0">
-          <button class="qty-btn" id="incQtyBtn" type="button">+</button>
-        </div>
-      </div>
-
-      <p class="modal-error hidden" id="modalError"></p>
-
-      <div class="modal-actions">
-        <button class="ghost-btn" id="cancelModalBtn" type="button">Cancel</button>
-        <button class="primary-btn" id="confirmBtn" type="button">Save</button>
-      </div>
-    </div>
-  </div>
-</body>
-</html>
+try{q.value=sessionStorage.getItem('hub.search')||'';sessionStorage.removeItem('hub.search')}catch{}
+const updater=watchHubVersion({build:2026121801,canLeave:()=>!editing&&!busy,saveView:()=>{try{sessionStorage.setItem('hub.search',q.value)}catch{}}});
+$('editor').addEventListener('close',()=>{updater.afterSave();pull()});
+$('subtitle').textContent='Loading catalogue…';$('more').hidden=true;
+pull();setInterval(()=>{if(Date.now()-lastCheck>=4000)pull()},2000);
+document.addEventListener('visibilitychange',pull);window.addEventListener('online',pull);window.addEventListener('pageshow',pull);
+</script></body></html>
